@@ -140,6 +140,21 @@ jobs:
                   return -1;
               }
 
+              static boolean conectado() {
+                  try {
+                      BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+                      if (a == null || !a.isEnabled()) return false;
+                      for (BluetoothDevice d : a.getBondedDevices()) {
+                          BluetoothClass tipo = d.getBluetoothClass();
+                          if (tipo == null || tipo.getMajorDeviceClass() != BluetoothClass.Device.Major.AUDIO_VIDEO) continue;
+                          if ((Boolean) BluetoothDevice.class.getMethod("isConnected").invoke(d)) return true;
+                      }
+                  } catch (Exception e) {
+                      return false;
+                  }
+                  return false;
+              }
+
               static String texto(int nivel) {
                   if (nivel < 0) return "Sem leitura do fone";
                   int m = MINUTOS_MAXIMOS * nivel / 100;
@@ -156,6 +171,133 @@ jobs:
                   Intent i = new Intent(c, FoneWidget.class).setAction(ATUALIZAR);
                   v.setOnClickPendingIntent(R.id.raiz, PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_IMMUTABLE));
                   AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, FoneWidget.class), v);
+              }
+          }
+          EOF
+
+          cat > app/src/main/java/com/fone/bateria/Fone3D.java <<'EOF'
+          package com.fone.bateria;
+
+          import android.content.Context;
+          import android.graphics.*;
+          import android.view.MotionEvent;
+          import android.view.View;
+          import java.util.ArrayList;
+
+          public class Fone3D extends View {
+              private static class Face {
+                  float[][] v = new float[4][];
+                  float[][] t = new float[4][3];
+                  int cor;
+                  float z;
+              }
+              private final ArrayList<Face> faces = new ArrayList<>();
+              private final Paint tinta = new Paint(Paint.ANTI_ALIAS_FLAG);
+              private final Path caminho = new Path();
+              private float giro = 0.4f, inclina = 0.3f, ultimoX, ultimoY;
+              private boolean tocando;
+
+              public Fone3D(Context c) {
+                  super(c);
+                  int preto = 0xFF26262B, borracha = 0xFF151518, prata = 0xFFC8CBD0;
+                  forma(0, -45, 0, 78, 45, 38, 0.55f, preto);
+                  forma(0, -6, 0, 70, 5, 33, 0.55f, borracha);
+                  forma(0, -40, 39, 3, 6, 2, 1, prata);
+                  for (int lado = -1; lado <= 1; lado += 2) {
+                      forma(lado * 36, 62, 0, 23, 24, 22, 1, preto);
+                      forma(lado * 58, 70, 0, 15, 16, 15, 1, borracha);
+                      forma(lado * 27, 30, 6, 10, 32, 10, 0.6f, preto);
+                      forma(lado * 27, 5, 6, 11, 8, 11, 0.6f, prata);
+                  }
+              }
+
+              private static float pot(double a, float e) {
+                  return (float) (Math.signum(a) * Math.pow(Math.abs(a), e));
+              }
+
+              private void forma(float x, float y, float z, float rx, float ry, float rz, float e, int cor) {
+                  int n = 16, m = 24;
+                  float[][][] g = new float[n + 1][m + 1][];
+                  for (int i = 0; i <= n; i++) {
+                      double a = -Math.PI / 2 + Math.PI * i / n;
+                      for (int j = 0; j <= m; j++) {
+                          double b = 2 * Math.PI * j / m;
+                          g[i][j] = new float[]{
+                                  x + rx * pot(Math.cos(a), e) * pot(Math.cos(b), e),
+                                  y + ry * pot(Math.sin(a), e),
+                                  z + rz * pot(Math.cos(a), e) * pot(Math.sin(b), e)};
+                      }
+                  }
+                  for (int i = 0; i < n; i++) {
+                      for (int j = 0; j < m; j++) {
+                          Face f = new Face();
+                          f.v = new float[][]{g[i][j], g[i][j + 1], g[i + 1][j + 1], g[i + 1][j]};
+                          f.cor = cor;
+                          faces.add(f);
+                      }
+                  }
+              }
+
+              @Override
+              protected void onDraw(Canvas c) {
+                  double cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(inclina), si = Math.sin(inclina);
+                  for (Face f : faces) {
+                      f.z = 0;
+                      for (int k = 0; k < 4; k++) {
+                          float[] p = f.v[k];
+                          double x = p[0] * cg + p[2] * sg;
+                          double z = -p[0] * sg + p[2] * cg;
+                          f.t[k][0] = (float) x;
+                          f.t[k][1] = (float) (p[1] * ci - z * si);
+                          f.t[k][2] = (float) (p[1] * si + z * ci);
+                          f.z += f.t[k][2];
+                      }
+                  }
+                  faces.sort((a, b) -> Float.compare(a.z, b.z));
+                  float escala = Math.min(getWidth(), getHeight()) / 200f;
+                  for (Face f : faces) {
+                      float ax = f.t[2][0] - f.t[0][0], ay = f.t[2][1] - f.t[0][1], az = f.t[2][2] - f.t[0][2];
+                      float bx = f.t[3][0] - f.t[1][0], by = f.t[3][1] - f.t[1][1], bz = f.t[3][2] - f.t[1][2];
+                      float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+                      float t = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+                      if (t == 0) continue;
+                      float luz = Math.abs(-0.4f * nx + 0.6f * ny + 0.7f * nz) / t;
+                      float brilho = (float) Math.pow(Math.min(1, luz), 16) * 110;
+                      float k = 0.45f + 0.65f * luz;
+                      tinta.setColor(Color.rgb(
+                              Math.min(255, (int) (Color.red(f.cor) * k + brilho)),
+                              Math.min(255, (int) (Color.green(f.cor) * k + brilho)),
+                              Math.min(255, (int) (Color.blue(f.cor) * k + brilho))));
+                      caminho.reset();
+                      for (int i = 0; i < 4; i++) {
+                          float px = getWidth() / 2f + f.t[i][0] * escala;
+                          float py = getHeight() / 2f - f.t[i][1] * escala;
+                          if (i == 0) caminho.moveTo(px, py); else caminho.lineTo(px, py);
+                      }
+                      caminho.close();
+                      c.drawPath(caminho, tinta);
+                  }
+                  if (!tocando) {
+                      giro += 0.012f;
+                      postInvalidateDelayed(33);
+                  }
+              }
+
+              @Override
+              public boolean onTouchEvent(MotionEvent e) {
+                  if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                      tocando = true;
+                      getParent().requestDisallowInterceptTouchEvent(true);
+                  } else if (e.getAction() == MotionEvent.ACTION_MOVE) {
+                      giro += (e.getX() - ultimoX) * 0.01f;
+                      inclina = Math.max(-1f, Math.min(1f, inclina + (e.getY() - ultimoY) * 0.01f));
+                  } else {
+                      tocando = false;
+                  }
+                  ultimoX = e.getX();
+                  ultimoY = e.getY();
+                  invalidate();
+                  return true;
               }
           }
           EOF
@@ -177,7 +319,8 @@ jobs:
 
           public class MainActivity extends Activity {
               private Pilha pilha;
-              private TextView info;
+              private TextView info, status;
+              private boolean escuro;
 
               static class Pilha extends View {
                   int nivel = -1;
@@ -203,20 +346,39 @@ jobs:
 
               @Override
               protected void onCreate(Bundle b) {
+                  escuro = getPreferences(MODE_PRIVATE).getBoolean("escuro", true);
+                  setTheme(escuro ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
                   super.onCreate(b);
                   float d = getResources().getDisplayMetrics().density;
                   LinearLayout tela = new LinearLayout(this);
                   tela.setOrientation(LinearLayout.VERTICAL);
-                  tela.setGravity(Gravity.CENTER);
+                  tela.setGravity(Gravity.CENTER_HORIZONTAL);
+                  tela.setPadding((int) (16 * d), (int) (16 * d), (int) (16 * d), (int) (16 * d));
+                  status = new TextView(this);
+                  status.setTextSize(18);
+                  tela.addView(status, -2, -2);
+                  tela.addView(new Fone3D(this), -1, (int) (280 * d));
                   LinearLayout linha = new LinearLayout(this);
                   linha.setGravity(Gravity.CENTER);
                   pilha = new Pilha(this);
                   info = new TextView(this);
                   info.setTextSize(20);
                   info.setPadding((int) (20 * d), 0, 0, 0);
-                  linha.addView(pilha, (int) (100 * d), (int) (200 * d));
+                  linha.addView(pilha, (int) (50 * d), (int) (100 * d));
                   linha.addView(info, (int) (200 * d), -2);
                   tela.addView(linha);
+                  TextView specs = new TextView(this);
+                  specs.setText("Marca: A'GOLD\nTipo: Bluetooth sem fio (TWS)\nCor: preto\nUso: até 6h por carga\nRecarga: cerca de 2h (estimativa)\nModelo: confira na caixa");
+                  specs.setTextSize(15);
+                  specs.setPadding(0, (int) (16 * d), 0, (int) (16 * d));
+                  tela.addView(specs, -2, -2);
+                  Button tema = new Button(this);
+                  tema.setText(escuro ? "Modo claro" : "Modo escuro");
+                  tema.setOnClickListener(x -> {
+                      getPreferences(MODE_PRIVATE).edit().putBoolean("escuro", !escuro).apply();
+                      recreate();
+                  });
+                  tela.addView(tema, -2, -2);
                   Button atualizar = new Button(this);
                   atualizar.setText("Atualizar");
                   atualizar.setOnClickListener(x -> mostrar());
@@ -226,7 +388,10 @@ jobs:
                   foto.setOnClickListener(x -> startActivityForResult(
                           new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), 2));
                   tela.addView(foto, -2, -2);
-                  setContentView(tela);
+                  ScrollView rolagem = new ScrollView(this);
+                  rolagem.setFitsSystemWindows(true);
+                  rolagem.addView(tela);
+                  setContentView(rolagem);
                   if (Build.VERSION.SDK_INT >= 31) {
                       requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, 1);
                   }
@@ -250,10 +415,24 @@ jobs:
                   mostrar();
               }
 
+              private final android.os.Handler relogio = new android.os.Handler(android.os.Looper.getMainLooper());
+              private final Runnable ciclo = new Runnable() {
+                  public void run() {
+                      mostrar();
+                      relogio.postDelayed(this, 5000);
+                  }
+              };
+
               @Override
               protected void onResume() {
                   super.onResume();
-                  mostrar();
+                  ciclo.run();
+              }
+
+              @Override
+              protected void onPause() {
+                  super.onPause();
+                  relogio.removeCallbacks(ciclo);
               }
 
               @Override
@@ -263,9 +442,12 @@ jobs:
 
               private void mostrar() {
                   int n = FoneWidget.lerBateria();
+                  boolean ligado = FoneWidget.conectado();
+                  status.setText(ligado ? "● Conectado" : "○ Desconectado");
+                  status.setTextColor(ligado ? 0xFF2E9E44 : 0xFFD32F2F);
                   pilha.nivel = n;
                   pilha.invalidate();
-                  info.setText("Fone A GOLD\n" + (n < 0 ? "--%" : n + "%") + "\n" + FoneWidget.texto(n) + "\nMáximo: 6h");
+                  info.setText((n < 0 ? "--%" : n + "%") + "\n" + FoneWidget.texto(n));
                   FoneWidget.atualizar(this);
               }
           }
@@ -278,4 +460,5 @@ jobs:
         with:
           name: bateria-do-fone
           path: app/build/outputs/apk/debug/app-debug.apk
+
 
