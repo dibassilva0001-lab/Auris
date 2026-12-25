@@ -1,0 +1,204 @@
+name: Criar APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Gerar o projeto
+        run: |
+          mkdir -p app/src/main/java/com/fone/bateria app/src/main/res/layout app/src/main/res/xml
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.7.3' }
+          android {
+              namespace 'com.fone.bateria'
+              compileSdk 35
+              defaultConfig {
+                  applicationId 'com.fone.bateria'
+                  minSdk 26
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+              <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+              <application android:label="Bateria do Fone">
+                  <activity android:name=".MainActivity" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+                  <receiver android:name=".FoneWidget" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                          <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+                          <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED"/>
+                          <action android:name="android.bluetooth.device.action.BATTERY_LEVEL_CHANGED"/>
+                      </intent-filter>
+                      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
+                  </receiver>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/res/xml/widget_info.xml <<'EOF'
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="110dp"
+              android:minHeight="40dp"
+              android:updatePeriodMillis="1800000"
+              android:initialLayout="@layout/widget"
+              android:resizeMode="horizontal|vertical"/>
+          EOF
+
+          cat > app/src/main/res/layout/widget.xml <<'EOF'
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/raiz"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:gravity="center"
+              android:background="#DD111111">
+              <TextView android:id="@+id/porcento"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="--%"
+                  android:textColor="#FFFFFF"
+                  android:textSize="28sp"/>
+              <TextView android:id="@+id/tempo"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="Toque para atualizar"
+                  android:textColor="#CCCCCC"
+                  android:textSize="12sp"/>
+          </LinearLayout>
+          EOF
+
+          cat > app/src/main/java/com/fone/bateria/FoneWidget.java <<'EOF'
+          package com.fone.bateria;
+
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.bluetooth.BluetoothAdapter;
+          import android.bluetooth.BluetoothClass;
+          import android.bluetooth.BluetoothDevice;
+          import android.content.ComponentName;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.widget.RemoteViews;
+
+          public class FoneWidget extends AppWidgetProvider {
+              static final int MINUTOS_MAXIMOS = 6 * 60;
+              static final String ATUALIZAR = "com.fone.bateria.ATUALIZAR";
+
+              @Override
+              public void onReceive(Context c, Intent i) {
+                  super.onReceive(c, i);
+                  atualizar(c);
+              }
+
+              static int lerBateria() {
+                  try {
+                      BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+                      if (a == null || !a.isEnabled()) return -1;
+                      for (BluetoothDevice d : a.getBondedDevices()) {
+                          BluetoothClass tipo = d.getBluetoothClass();
+                          if (tipo == null || tipo.getMajorDeviceClass() != BluetoothClass.Device.Major.AUDIO_VIDEO) continue;
+                          int nivel = (Integer) BluetoothDevice.class.getMethod("getBatteryLevel").invoke(d);
+                          if (nivel >= 0) return nivel;
+                      }
+                  } catch (Exception e) {
+                      return -1;
+                  }
+                  return -1;
+              }
+
+              static String texto(int nivel) {
+                  if (nivel < 0) return "Sem leitura do fone";
+                  int m = MINUTOS_MAXIMOS * nivel / 100;
+                  return "Restam cerca de " + (m / 60) + "h " + (m % 60) + "min";
+              }
+
+              static void atualizar(Context c) {
+                  int nivel = lerBateria();
+                  RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
+                  v.setTextViewText(R.id.porcento, nivel < 0 ? "--%" : nivel + "%");
+                  v.setTextViewText(R.id.tempo, texto(nivel));
+                  Intent i = new Intent(c, FoneWidget.class).setAction(ATUALIZAR);
+                  v.setOnClickPendingIntent(R.id.raiz, PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_IMMUTABLE));
+                  AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, FoneWidget.class), v);
+              }
+          }
+          EOF
+
+          cat > app/src/main/java/com/fone/bateria/MainActivity.java <<'EOF'
+          package com.fone.bateria;
+
+          import android.Manifest;
+          import android.app.Activity;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.widget.Button;
+
+          public class MainActivity extends Activity {
+              private Button botao;
+
+              @Override
+              protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  botao = new Button(this);
+                  botao.setOnClickListener(x -> mostrar());
+                  setContentView(botao);
+                  if (Build.VERSION.SDK_INT >= 31) {
+                      requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, 1);
+                  }
+              }
+
+              @Override
+              protected void onResume() {
+                  super.onResume();
+                  mostrar();
+              }
+
+              @Override
+              public void onRequestPermissionsResult(int r, String[] p, int[] g) {
+                  mostrar();
+              }
+
+              private void mostrar() {
+                  int n = FoneWidget.lerBateria();
+                  botao.setText((n < 0 ? "--%" : n + "%") + "\n" + FoneWidget.texto(n) + "\n\nToque para atualizar");
+                  FoneWidget.atualizar(this);
+              }
+          }
+          EOF
+
+      - name: Compilar
+        run: gradle assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bateria-do-fone
+          path: app/build/outputs/apk/debug/app-debug.apk
