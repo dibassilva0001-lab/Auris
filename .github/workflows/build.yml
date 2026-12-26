@@ -72,12 +72,132 @@ jobs:
               android:resizeMode="horizontal|vertical"/>
           EOF
 
-          cat > app/src/main/res/drawable/fone.xml <<'EOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
-              <path android:fillColor="#151515" android:pathData="M28,14 a14,14 0 1,0 0.1,0 z M29,36 h9 v34 a4.5,4.5 0 0,1 -9,0 z"/>
-              <path android:fillColor="#151515" android:pathData="M68,14 a14,14 0 1,0 0.1,0 z M58,36 h9 v34 a4.5,4.5 0 0,1 -9,0 z"/>
-              <path android:fillColor="#666666" android:pathData="M22,22 h5 v12 h-5 z M69,22 h5 v12 h-5 z"/>
+          base64 -d > app/src/main/res/drawable/fone.webp <<'EOF'
+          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
+          EOF
+
+          cat > app/src/main/res/drawable/ic_on.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M4,14 v-2 a8,8 0 0,1 16,0 v2 M4,14 h3 v6 h-3 z M17,14 h3 v6 h-3 z"/>
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_off.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M4,14 v-2 a8,8 0 0,1 16,0 v2 M4,14 h3 v6 h-3 z M17,14 h3 v6 h-3 z M3,3 L21,21"/>
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_atualizar.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M19,12 a7,7 0 1,1 -2.5,-5.4 M17,2 v5 h-5"/>
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_sol.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:strokeColor="#E08A00" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M12,8 a4,4 0 1,0 0.1,0 z M12,2 v3 M12,19 v3 M2,12 h3 M19,12 h3 M5,5 l2,2 M17,17 l2,2 M19,5 l-2,2 M7,17 l-2,2"/>
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_lua.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#333366" android:pathData="M14,3 a9,9 0 1,0 7,13 a7,7 0 0,1 -7,-13 z"/>
           </vector>
           EOF
 
@@ -166,138 +286,9 @@ jobs:
                   RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
                   v.setTextViewText(R.id.porcento, nivel < 0 ? "--%" : nivel + "%");
                   v.setTextViewText(R.id.tempo, texto(nivel));
-                  android.graphics.Bitmap foto = android.graphics.BitmapFactory.decodeFile(c.getFilesDir() + "/foto.png");
-                  if (foto != null) v.setImageViewBitmap(R.id.foto, foto);
                   Intent i = new Intent(c, FoneWidget.class).setAction(ATUALIZAR);
                   v.setOnClickPendingIntent(R.id.raiz, PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_IMMUTABLE));
                   AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, FoneWidget.class), v);
-              }
-          }
-          EOF
-
-          cat > app/src/main/java/com/fone/bateria/Fone3D.java <<'EOF'
-          package com.fone.bateria;
-
-          import android.content.Context;
-          import android.graphics.*;
-          import android.view.MotionEvent;
-          import android.view.View;
-          import java.util.ArrayList;
-
-          public class Fone3D extends View {
-              private static class Face {
-                  float[][] v = new float[4][];
-                  float[][] t = new float[4][3];
-                  int cor;
-                  float z;
-              }
-              private final ArrayList<Face> faces = new ArrayList<>();
-              private final Paint tinta = new Paint(Paint.ANTI_ALIAS_FLAG);
-              private final Path caminho = new Path();
-              private float giro = 0.4f, inclina = 0.3f, ultimoX, ultimoY;
-              private boolean tocando;
-
-              public Fone3D(Context c) {
-                  super(c);
-                  int preto = 0xFF26262B, borracha = 0xFF151518, prata = 0xFFC8CBD0;
-                  forma(0, -45, 0, 78, 45, 38, 0.55f, preto);
-                  forma(0, -6, 0, 70, 5, 33, 0.55f, borracha);
-                  forma(0, -40, 39, 3, 6, 2, 1, prata);
-                  for (int lado = -1; lado <= 1; lado += 2) {
-                      forma(lado * 36, 62, 0, 23, 24, 22, 1, preto);
-                      forma(lado * 58, 70, 0, 15, 16, 15, 1, borracha);
-                      forma(lado * 27, 30, 6, 10, 32, 10, 0.6f, preto);
-                      forma(lado * 27, 5, 6, 11, 8, 11, 0.6f, prata);
-                  }
-              }
-
-              private static float pot(double a, float e) {
-                  return (float) (Math.signum(a) * Math.pow(Math.abs(a), e));
-              }
-
-              private void forma(float x, float y, float z, float rx, float ry, float rz, float e, int cor) {
-                  int n = 16, m = 24;
-                  float[][][] g = new float[n + 1][m + 1][];
-                  for (int i = 0; i <= n; i++) {
-                      double a = -Math.PI / 2 + Math.PI * i / n;
-                      for (int j = 0; j <= m; j++) {
-                          double b = 2 * Math.PI * j / m;
-                          g[i][j] = new float[]{
-                                  x + rx * pot(Math.cos(a), e) * pot(Math.cos(b), e),
-                                  y + ry * pot(Math.sin(a), e),
-                                  z + rz * pot(Math.cos(a), e) * pot(Math.sin(b), e)};
-                      }
-                  }
-                  for (int i = 0; i < n; i++) {
-                      for (int j = 0; j < m; j++) {
-                          Face f = new Face();
-                          f.v = new float[][]{g[i][j], g[i][j + 1], g[i + 1][j + 1], g[i + 1][j]};
-                          f.cor = cor;
-                          faces.add(f);
-                      }
-                  }
-              }
-
-              @Override
-              protected void onDraw(Canvas c) {
-                  double cg = Math.cos(giro), sg = Math.sin(giro), ci = Math.cos(inclina), si = Math.sin(inclina);
-                  for (Face f : faces) {
-                      f.z = 0;
-                      for (int k = 0; k < 4; k++) {
-                          float[] p = f.v[k];
-                          double x = p[0] * cg + p[2] * sg;
-                          double z = -p[0] * sg + p[2] * cg;
-                          f.t[k][0] = (float) x;
-                          f.t[k][1] = (float) (p[1] * ci - z * si);
-                          f.t[k][2] = (float) (p[1] * si + z * ci);
-                          f.z += f.t[k][2];
-                      }
-                  }
-                  faces.sort((a, b) -> Float.compare(a.z, b.z));
-                  float escala = Math.min(getWidth(), getHeight()) / 200f;
-                  for (Face f : faces) {
-                      float ax = f.t[2][0] - f.t[0][0], ay = f.t[2][1] - f.t[0][1], az = f.t[2][2] - f.t[0][2];
-                      float bx = f.t[3][0] - f.t[1][0], by = f.t[3][1] - f.t[1][1], bz = f.t[3][2] - f.t[1][2];
-                      float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
-                      float t = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
-                      if (t == 0) continue;
-                      float luz = Math.abs(-0.4f * nx + 0.6f * ny + 0.7f * nz) / t;
-                      float brilho = (float) Math.pow(Math.min(1, luz), 16) * 110;
-                      float k = 0.45f + 0.65f * luz;
-                      tinta.setColor(Color.rgb(
-                              Math.min(255, (int) (Color.red(f.cor) * k + brilho)),
-                              Math.min(255, (int) (Color.green(f.cor) * k + brilho)),
-                              Math.min(255, (int) (Color.blue(f.cor) * k + brilho))));
-                      caminho.reset();
-                      for (int i = 0; i < 4; i++) {
-                          float px = getWidth() / 2f + f.t[i][0] * escala;
-                          float py = getHeight() / 2f - f.t[i][1] * escala;
-                          if (i == 0) caminho.moveTo(px, py); else caminho.lineTo(px, py);
-                      }
-                      caminho.close();
-                      c.drawPath(caminho, tinta);
-                  }
-                  if (!tocando) {
-                      giro += 0.012f;
-                      postInvalidateDelayed(33);
-                  }
-              }
-
-              @Override
-              public boolean onTouchEvent(MotionEvent e) {
-                  if (e.getAction() == MotionEvent.ACTION_DOWN) {
-                      tocando = true;
-                      getParent().requestDisallowInterceptTouchEvent(true);
-                  } else if (e.getAction() == MotionEvent.ACTION_MOVE) {
-                      giro += (e.getX() - ultimoX) * 0.01f;
-                      inclina = Math.max(-1f, Math.min(1f, inclina + (e.getY() - ultimoY) * 0.01f));
-                  } else {
-                      tocando = false;
-                  }
-                  ultimoX = e.getX();
-                  ultimoY = e.getY();
-                  invalidate();
-                  return true;
               }
           }
           EOF
@@ -306,42 +297,73 @@ jobs:
           package com.fone.bateria;
 
           import android.Manifest;
+          import android.animation.ValueAnimator;
           import android.app.Activity;
           import android.content.Context;
-          import android.content.Intent;
           import android.graphics.*;
-          import android.os.Build;
-          import android.os.Bundle;
+          import android.graphics.drawable.GradientDrawable;
+          import android.os.*;
           import android.view.Gravity;
           import android.view.View;
           import android.widget.*;
-          import java.io.FileOutputStream;
 
           public class MainActivity extends Activity {
-              private Pilha pilha;
-              private TextView info, status;
+              private static final int VERDE = 0xFF00BF63;
               private boolean escuro;
+              private float d, mostrado = 0;
+              private int alvo = -2, texto, cartao;
+              private ImageView status;
+              private TextView porcento, tempo;
+              private Pilula pilula;
+              private ValueAnimator animacao;
+              private final Handler relogio = new Handler(Looper.getMainLooper());
+              private final Runnable ciclo = new Runnable() {
+                  public void run() {
+                      mostrar(false);
+                      relogio.postDelayed(this, 5000);
+                  }
+              };
 
-              static class Pilha extends View {
-                  int nivel = -1;
+              static class Pilula extends View {
+                  float nivel = 0;
                   private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-                  Pilha(Context c) { super(c); }
+                  Pilula(Context c) { super(c); }
 
                   @Override
-                  protected void onDraw(Canvas t) {
-                      float w = getWidth(), h = getHeight(), b = w / 12;
-                      p.setColor(Color.GRAY);
-                      p.setStyle(Paint.Style.FILL);
-                      t.drawRoundRect(w * 0.3f, 0, w * 0.7f, h * 0.08f, b / 2, b / 2, p);
-                      p.setStyle(Paint.Style.STROKE);
-                      p.setStrokeWidth(b);
-                      t.drawRoundRect(b, h * 0.08f, w - b, h - b, b, b, p);
-                      if (nivel < 0) return;
-                      p.setStyle(Paint.Style.FILL);
-                      p.setColor(nivel > 50 ? 0xFF2E9E44 : nivel > 20 ? 0xFFE0A100 : 0xFFD32F2F);
-                      float base = h - 2 * b, topo = h * 0.08f + b;
-                      t.drawRect(2 * b, base - (base - topo) * nivel / 100f, w - 2 * b, base, p);
+                  protected void onDraw(Canvas c) {
+                      float w = getWidth(), h = getHeight();
+                      p.setColor(Color.WHITE);
+                      c.drawRoundRect(0, 0, w, h, h / 2, h / 2, p);
+                      if (nivel <= 0) return;
+                      p.setColor(nivel > 20 ? VERDE : 0xFFD32F2F);
+                      c.drawRoundRect(0, 0, Math.max(h, w * nivel / 100), h, h / 2, h / 2, p);
                   }
+              }
+
+              private int px(int v) { return (int) (v * d); }
+
+              private GradientDrawable fundo(int cor, int raio) {
+                  GradientDrawable g = new GradientDrawable();
+                  g.setColor(cor);
+                  g.setCornerRadius(px(raio));
+                  return g;
+              }
+
+              private ImageView icone(int imagem, int corFundo) {
+                  ImageView v = new ImageView(this);
+                  v.setImageResource(imagem);
+                  v.setPadding(px(9), px(9), px(9), px(9));
+                  v.setBackground(fundo(corFundo, 30));
+                  return v;
+              }
+
+              private TextView rotulo(String s, int tamanho) {
+                  TextView t = new TextView(this);
+                  t.setText(s);
+                  t.setTextSize(tamanho);
+                  t.setTextColor(texto);
+                  t.setTypeface(Typeface.DEFAULT_BOLD);
+                  return t;
               }
 
               @Override
@@ -349,47 +371,84 @@ jobs:
                   escuro = getPreferences(MODE_PRIVATE).getBoolean("escuro", true);
                   setTheme(escuro ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
                   super.onCreate(b);
-                  float d = getResources().getDisplayMetrics().density;
+                  d = getResources().getDisplayMetrics().density;
+                  texto = escuro ? Color.WHITE : 0xFF111111;
+                  cartao = escuro ? 0xFF545454 : 0xFFE4E4E4;
+
                   LinearLayout tela = new LinearLayout(this);
                   tela.setOrientation(LinearLayout.VERTICAL);
-                  tela.setGravity(Gravity.CENTER_HORIZONTAL);
-                  tela.setPadding((int) (16 * d), (int) (16 * d), (int) (16 * d), (int) (16 * d));
-                  status = new TextView(this);
-                  status.setTextSize(18);
-                  tela.addView(status, -2, -2);
-                  tela.addView(new Fone3D(this), -1, (int) (280 * d));
-                  LinearLayout linha = new LinearLayout(this);
-                  linha.setGravity(Gravity.CENTER);
-                  pilha = new Pilha(this);
-                  info = new TextView(this);
-                  info.setTextSize(20);
-                  info.setPadding((int) (20 * d), 0, 0, 0);
-                  linha.addView(pilha, (int) (50 * d), (int) (100 * d));
-                  linha.addView(info, (int) (200 * d), -2);
-                  tela.addView(linha);
-                  TextView specs = new TextView(this);
-                  specs.setText("Marca: A'GOLD\nTipo: Bluetooth sem fio (TWS)\nCor: preto\nUso: até 6h por carga\nRecarga: cerca de 2h (estimativa)\nModelo: confira na caixa");
-                  specs.setTextSize(15);
-                  specs.setPadding(0, (int) (16 * d), 0, (int) (16 * d));
-                  tela.addView(specs, -2, -2);
-                  Button tema = new Button(this);
-                  tema.setText(escuro ? "Modo claro" : "Modo escuro");
-                  tema.setOnClickListener(x -> {
+                  tela.setPadding(px(14), px(24), px(14), px(24));
+
+                  LinearLayout cima = new LinearLayout(this);
+                  FrameLayout quadro = new FrameLayout(this);
+                  quadro.setBackground(fundo(cartao, 36));
+                  ImageView foto = new ImageView(this);
+                  foto.setImageResource(R.drawable.fone);
+                  foto.setPadding(px(20), px(50), px(20), px(20));
+                  quadro.addView(foto, -1, -1);
+                  status = icone(R.drawable.ic_off, 0xFFD32F2F);
+                  FrameLayout.LayoutParams ps = new FrameLayout.LayoutParams(px(42), px(42));
+                  ps.setMargins(px(14), px(14), 0, 0);
+                  quadro.addView(status, ps);
+                  cima.addView(quadro, new LinearLayout.LayoutParams(0, px(330), 1));
+
+                  LinearLayout lado = new LinearLayout(this);
+                  lado.setOrientation(LinearLayout.VERTICAL);
+                  lado.setPadding(px(8), 0, 0, 0);
+
+                  LinearLayout botoes = new LinearLayout(this);
+                  botoes.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+                  ImageView atualizar = icone(R.drawable.ic_atualizar, VERDE);
+                  atualizar.setContentDescription("Atualizar");
+                  atualizar.setOnClickListener(x -> {
+                      x.animate().rotationBy(360).setDuration(600);
+                      mostrar(true);
+                  });
+                  botoes.addView(atualizar, px(42), px(42));
+                  FrameLayout chave = new FrameLayout(this);
+                  chave.setBackground(fundo(0xFF777777, 30));
+                  chave.setContentDescription("Tema claro ou escuro");
+                  ImageView bola = icone(escuro ? R.drawable.ic_lua : R.drawable.ic_sol, Color.WHITE);
+                  chave.addView(bola, new FrameLayout.LayoutParams(px(38), px(38),
+                          Gravity.CENTER_VERTICAL | (escuro ? Gravity.RIGHT : Gravity.LEFT)));
+                  chave.setPadding(px(3), 0, px(3), 0);
+                  chave.setOnClickListener(x -> {
                       getPreferences(MODE_PRIVATE).edit().putBoolean("escuro", !escuro).apply();
                       recreate();
                   });
-                  tela.addView(tema, -2, -2);
-                  Button atualizar = new Button(this);
-                  atualizar.setText("Atualizar");
-                  atualizar.setOnClickListener(x -> mostrar());
-                  tela.addView(atualizar, -2, -2);
-                  Button foto = new Button(this);
-                  foto.setText("Escolher foto do fone");
-                  foto.setOnClickListener(x -> startActivityForResult(
-                          new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), 2));
-                  tela.addView(foto, -2, -2);
+                  LinearLayout.LayoutParams pc = new LinearLayout.LayoutParams(px(82), px(44));
+                  pc.leftMargin = px(12);
+                  botoes.addView(chave, pc);
+                  lado.addView(botoes, -1, -2);
+
+                  lado.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
+                  LinearLayout bateria = new LinearLayout(this);
+                  bateria.setOrientation(LinearLayout.VERTICAL);
+                  bateria.setPadding(px(14), px(14), px(14), px(14));
+                  bateria.setBackground(fundo(cartao, 30));
+                  porcento = rotulo("", 14);
+                  bateria.addView(porcento);
+                  pilula = new Pilula(this);
+                  LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(px(70), px(20));
+                  pp.setMargins(0, px(8), 0, px(12));
+                  bateria.addView(pilula, pp);
+                  tempo = rotulo("", 14);
+                  bateria.addView(tempo);
+                  lado.addView(bateria, -1, -2);
+                  cima.addView(lado, new LinearLayout.LayoutParams(0, px(330), 1));
+                  tela.addView(cima, -1, -2);
+
+                  TextView specs = rotulo("Marca: A'GOLD\nCarregamento de 1 hora\nAté 6 horas de música\n6 horas de conversação\nTipo: Bluetooth sem fio", 18);
+                  specs.setLineSpacing(px(8), 1);
+                  specs.setPadding(px(30), px(22), px(20), px(22));
+                  specs.setBackground(fundo(cartao, 36));
+                  LinearLayout.LayoutParams pe = new LinearLayout.LayoutParams(-1, -2);
+                  pe.topMargin = px(22);
+                  tela.addView(specs, pe);
+
                   ScrollView rolagem = new ScrollView(this);
                   rolagem.setFitsSystemWindows(true);
+                  rolagem.setBackgroundColor(escuro ? Color.BLACK : Color.WHITE);
                   rolagem.addView(tela);
                   setContentView(rolagem);
                   if (Build.VERSION.SDK_INT >= 31) {
@@ -397,31 +456,36 @@ jobs:
                   }
               }
 
-              @Override
-              protected void onActivityResult(int pedido, int res, Intent dados) {
-                  if (pedido != 2 || res != RESULT_OK || dados == null) return;
-                  try (FileOutputStream saida = openFileOutput("foto.png", MODE_PRIVATE)) {
-                      Bitmap img = ImageDecoder.decodeBitmap(
-                              ImageDecoder.createSource(getContentResolver(), dados.getData()),
-                              (dec, inf, src) -> {
-                                  int maior = Math.max(inf.getSize().getWidth(), inf.getSize().getHeight());
-                                  dec.setTargetSampleSize(Math.max(1, (maior + 299) / 300));
-                                  dec.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
-                              });
-                      img.compress(Bitmap.CompressFormat.PNG, 100, saida);
-                  } catch (Exception e) {
-                      Toast.makeText(this, "Não foi possível abrir a foto", Toast.LENGTH_LONG).show();
+              private void mostrar(boolean forcar) {
+                  boolean ligado = FoneWidget.conectado();
+                  status.setImageResource(ligado ? R.drawable.ic_on : R.drawable.ic_off);
+                  status.setBackground(fundo(ligado ? VERDE : 0xFFD32F2F, 30));
+                  status.setContentDescription(ligado ? "Conectado" : "Desconectado");
+                  int n = FoneWidget.lerBateria();
+                  FoneWidget.atualizar(this);
+                  if (n == alvo && !forcar) return;
+                  alvo = n;
+                  if (animacao != null) animacao.cancel();
+                  if (n < 0) {
+                      mostrado = 0;
+                      pilula.nivel = 0;
+                      pilula.invalidate();
+                      porcento.setText("Bateria: --%");
+                      tempo.setText("Tempo até descarregar: --");
+                      return;
                   }
-                  mostrar();
+                  int m = FoneWidget.MINUTOS_MAXIMOS * n / 100;
+                  tempo.setText("Tempo até descarregar: " + (m / 60) + "h " + (m % 60) + "min");
+                  animacao = ValueAnimator.ofFloat(forcar ? 0 : mostrado, n);
+                  animacao.setDuration(1500);
+                  animacao.addUpdateListener(a -> {
+                      mostrado = (float) a.getAnimatedValue();
+                      pilula.nivel = mostrado;
+                      pilula.invalidate();
+                      porcento.setText("Bateria: " + Math.round(mostrado) + "%");
+                  });
+                  animacao.start();
               }
-
-              private final android.os.Handler relogio = new android.os.Handler(android.os.Looper.getMainLooper());
-              private final Runnable ciclo = new Runnable() {
-                  public void run() {
-                      mostrar();
-                      relogio.postDelayed(this, 5000);
-                  }
-              };
 
               @Override
               protected void onResume() {
@@ -437,18 +501,7 @@ jobs:
 
               @Override
               public void onRequestPermissionsResult(int r, String[] p, int[] g) {
-                  mostrar();
-              }
-
-              private void mostrar() {
-                  int n = FoneWidget.lerBateria();
-                  boolean ligado = FoneWidget.conectado();
-                  status.setText(ligado ? "● Conectado" : "○ Desconectado");
-                  status.setTextColor(ligado ? 0xFF2E9E44 : 0xFFD32F2F);
-                  pilha.nivel = n;
-                  pilha.invalidate();
-                  info.setText((n < 0 ? "--%" : n + "%") + "\n" + FoneWidget.texto(n));
-                  FoneWidget.atualizar(this);
+                  mostrar(true);
               }
           }
           EOF
@@ -460,5 +513,3 @@ jobs:
         with:
           name: bateria-do-fone
           path: app/build/outputs/apk/debug/app-debug.apk
-
-
